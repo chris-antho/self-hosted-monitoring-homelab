@@ -6,7 +6,7 @@ Proxmox VE.
 ## Overview
 
 The environment uses an Ubuntu Server VM to run a containerized monitoring stack with Docker Compose.
-The platform collects metrics from multiple Linux systems, visualizes them through Grafana dashboards, 
+The platform collects metrics from multiple Linux/Windows systems, visualizes them through Grafana dashboards, 
 and generates alerts through Alertmanager when monitored services become unavailable.
 
 ## Stack
@@ -25,6 +25,7 @@ and generates alerts through Alertmanager when monitored services become unavail
  - Proxmox Host
  - Ubuntu Monitoring VM
  - Ubuntu target VM
+ - Windows Laptop
 
 ## Features
 
@@ -35,9 +36,9 @@ and generates alerts through Alertmanager when monitored services become unavail
  - Prometheus alert rules
  - Alertmanager integration
  - SSH-based administration
+ - Cross-platform monitoring 
 
 ## Architecture
-
 
 ```text
 Dell OptiPlex 7070 Micro
@@ -47,9 +48,20 @@ Dell OptiPlex 7070 Micro
     │   ├── Grafana
     │   ├── Alertmanager
     │   └── Node Exporter
+    │
     └── Ubuntu Target VM
         └── Node Exporter
+
+Windows Laptop
+└── Windows Exporter
+
+Prometheus scrapes:
+├── Ubuntu Monitoring VM
+├── Ubuntu Target VM
+├── Proxmox Host
+└── Windows Laptop
 ```
+
 ## Skills Demonstrated
 
  - Linux administration
