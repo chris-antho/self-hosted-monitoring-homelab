@@ -72,3 +72,4 @@ Current monitoring targets:
 
 All targets are monitored through Prometheus and visualized in Grafana with alerting 
 handled by Alertmanager
+
